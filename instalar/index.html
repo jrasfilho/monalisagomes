@@ -6,44 +6,71 @@
 <title>Ligar a Agenda da Mona</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#163650">
+<meta property="og:title" content="Ligar a Agenda da Mona">
+<meta property="og:description" content="Passo a passo para instalar a agenda na sua conta Google.">
+<meta property="og:image" content="https://jrasfilho.github.io/monalisagomes/img/compartilhar.jpg">
 <link rel="icon" href="../img/icone.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* Instalação da agenda na conta Google da Monalisa, sem código: entra com o Google e o resto é automático. */
-:root{--fundo:#F4F4F2;--branco:#fff;--azul:#163650;--azul2:#3A566C;--claro:#DCE7F0;--linha:#D3DAE0;--vermelho:#D31D28;--vermelho2:#A9161F;--ok:#2E7D4F;--erro:#B3261E}
+/* Instalação guiada da agenda na conta Google da Monalisa: ela só toca nos botões, o resto é automático. */
+:root{--fundo:#F4F4F2;--branco:#fff;--azul:#163650;--azul2:#3A566C;--claro:#DCE7F0;--linha:#D3DAE0;--vermelho:#D31D28;--vermelho2:#A9161F;--rosa:#F7E3E4;--ok:#2E7D4F;--erro:#B3261E}
 *{box-sizing:border-box}
 body{margin:0;background:var(--fundo);color:var(--azul);font:17px/1.55 "Nunito",system-ui,sans-serif}
 main{max-width:520px;margin:0 auto;padding:calc(20px + env(safe-area-inset-top)) 20px calc(40px + env(safe-area-inset-bottom))}
 .topo{display:flex;align-items:center;gap:12px}.topo img{height:42px}.topo b{font-size:20px;font-weight:800}
-h1{font-size:30px;line-height:1.15;font-weight:800;margin:26px 0 8px;letter-spacing:-.01em}
-.sub{color:var(--azul2);margin:0 0 22px}
-.passos{list-style:none;margin:0 0 22px;padding:0;display:flex;flex-direction:column;gap:10px}
-.passos li{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:16px;background:var(--branco);border:1px solid var(--linha)}
-.passos .n{flex:0 0 30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:var(--claro)}
+h1{font-size:30px;line-height:1.15;font-weight:800;margin:24px 0 8px;letter-spacing:-.01em}
+.sub{color:var(--azul2);margin:0 0 20px}
+.passos{list-style:none;margin:0 0 20px;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.passos li{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;font-size:12px;line-height:1.25;color:var(--azul2)}
+.passos .n{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:15px;background:var(--claro);color:var(--azul)}
 .passos li.feito .n{background:var(--ok);color:#fff}
-.passos li.agora{border:2px solid var(--azul);padding:13px 15px}
-.passos li.agora .n{background:var(--azul);color:#fff}
-.passos b{display:block;font-weight:700}.passos span{font-size:15px;color:var(--azul2)}
+.passos li.agora{color:var(--azul);font-weight:700}
+.passos li.agora .n{background:var(--azul);color:#fff;box-shadow:0 0 0 4px var(--claro)}
 .caixa{background:var(--branco);border-radius:22px;padding:20px;border:1px solid var(--linha);display:flex;flex-direction:column;gap:14px}
-.caixa h2{font-size:21px;font-weight:800;margin:0}
+.caixa h2{font-size:22px;line-height:1.2;font-weight:800;margin:0}
 .caixa p{margin:0}
-.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:54px;padding:0 22px;border-radius:999px;border:1.5px solid var(--vermelho);background:var(--vermelho);color:#fff;font:700 17px/1 "Nunito",sans-serif;text-decoration:none;cursor:pointer}
+.etapa{font-size:14px;font-weight:700;color:var(--vermelho);margin:0 0 -8px}
+ol.faz{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:6px}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:54px;padding:0 22px;border-radius:999px;border:1.5px solid var(--vermelho);background:var(--vermelho);color:#fff;font:700 17px/1.2 "Nunito",sans-serif;text-decoration:none;cursor:pointer;text-align:center}
 .btn:hover{background:var(--vermelho2);border-color:var(--vermelho2)}
 .btn.sec{background:var(--branco);color:var(--azul);border-color:var(--azul)}
+.btn.sec:hover{background:var(--claro)}
 .btn:disabled{opacity:.6;cursor:wait}
-.btn:focus-visible{outline:3px solid #1F63A0;outline-offset:3px}
-.btn svg{width:20px;height:20px}
-.dica{font-size:14px;color:var(--azul2);background:var(--fundo);border-radius:14px;padding:12px 14px}
+.btn:focus-visible,.link:focus-visible{outline:3px solid #1F63A0;outline-offset:3px}
+.btn svg{width:20px;height:20px;flex:0 0 auto}
+.link{all:unset;color:var(--vermelho);font-weight:700;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.dica{font-size:15px;color:var(--azul2);background:var(--fundo);border-radius:14px;padding:12px 14px}
 .dica b{color:var(--azul)}
+.precisa{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.precisa li{display:flex;gap:12px;align-items:flex-start}
+.precisa i{flex:0 0 26px;height:26px;border-radius:50%;background:var(--claro);display:grid;place-items:center;font-style:normal;font-weight:800;font-size:14px}
+/* imitações das telas do Google, para ela reconhecer onde tocar */
+.telas{display:flex;flex-direction:column;gap:10px}
+.tela{border:1px solid var(--linha);border-radius:16px;padding:12px 14px;background:#fff;font:14px/1.4 Arial,system-ui,sans-serif;color:#202124;position:relative}
+.tela .q{position:absolute;top:-10px;left:12px;background:var(--azul);color:#fff;font:800 12px/1 "Nunito",sans-serif;padding:5px 9px;border-radius:999px}
+.tela .tt{font-size:15px;margin:6px 0 6px}
+.tela .cinza{color:#5f6368;font-size:13px}
+.tela .alvo{display:inline-block;margin-top:8px;padding:5px 10px;border-radius:8px;border:2px solid var(--vermelho);background:var(--rosa);color:#1a73e8;font-weight:700}
+.tela .alvo.azul{background:#1a73e8;color:#fff;border-color:var(--vermelho)}
+.tela .caixinha{display:inline-flex;align-items:center;gap:8px;margin-top:8px;padding:5px 10px;border-radius:8px;border:2px solid var(--vermelho);background:var(--rosa)}
+.tela .caixinha span{width:16px;height:16px;border-radius:3px;background:#1a73e8;display:grid;place-items:center}
+.chave{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:8px;padding:8px 10px;border-radius:10px;border:2px solid var(--vermelho);background:var(--rosa)}
+.chave em{font-style:normal}
+.chave .sw{width:38px;height:22px;border-radius:999px;background:#1a73e8;position:relative;flex:0 0 auto}
+.chave .sw::after{content:"";position:absolute;right:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#fff}
 .lista{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
 .lista li{display:flex;gap:10px;align-items:center;font-size:16px}
 .lista li i{flex:0 0 22px;height:22px;border-radius:50%;border:2px solid var(--linha)}
 .lista li.vai i{border-color:var(--azul);border-right-color:transparent;animation:gira .8s linear infinite}
-.lista li.ok i{border:0;background:var(--ok) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
+.lista li.ok i,.marcar.ok i{border:0;background:var(--ok) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
 @keyframes gira{to{transform:rotate(1turn)}}
-.url{word-break:break-all;font-size:14px;color:var(--azul2);background:var(--fundo);border-radius:12px;padding:10px 12px;margin:0}
+.copiar{display:flex;gap:8px;align-items:stretch}
+.url{flex:1;min-width:0;word-break:break-all;font-size:14px;color:var(--azul2);background:var(--fundo);border-radius:12px;padding:10px 12px;margin:0}
+.copiar button{flex:0 0 auto;border:1.5px solid var(--azul);background:#fff;color:var(--azul);border-radius:12px;padding:0 14px;font:700 15px "Nunito",sans-serif;cursor:pointer}
+.rotulo{font-weight:700;margin-bottom:6px!important}
 .erro{color:var(--erro);font-weight:600;font-size:15px}
+.erro:empty{display:none}
 .oculto{display:none!important}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
@@ -51,40 +78,91 @@ h1{font-size:30px;line-height:1.15;font-weight:800;margin:26px 0 8px;letter-spac
 <body>
 <main>
   <div class="topo"><img src="../img/marca.png" alt=""><b>Agenda da Mona</b></div>
-  <h1>Vamos ligar a sua agenda</h1>
-  <p class="sub">Tudo fica na sua conta Google: os horários vão para o seu Google Agenda. Leva uns 3 minutos e você não precisa mexer em nada técnico.</p>
+  <h1 id="titulo">Vamos ligar a sua agenda</h1>
+  <p class="sub" id="subtitulo">É só seguir os passos e tocar nos botões. Tudo fica na sua conta Google e os horários vão direto para o seu Google Agenda.</p>
 
-  <ol class="passos" id="passos">
-    <li data-p="1"><span class="n">1</span><div><b>Entrar com o Google</b><span>Com o Gmail que você usa no Google Agenda.</span></div></li>
-    <li data-p="2"><span class="n">2</span><div><b>Instalar a agenda</b><span>Automático: eu crio e publico tudo para você.</span></div></li>
-    <li data-p="3"><span class="n">3</span><div><b>Abrir o seu painel</b><span>Na primeira vez, o Google pede sua permissão.</span></div></li>
+  <ol class="passos" id="passos" aria-label="Etapas">
+    <li data-p="1"><span class="n">1</span>Ligar opção</li>
+    <li data-p="2"><span class="n">2</span>Instalar</li>
+    <li data-p="3"><span class="n">3</span>Abrir painel</li>
+    <li data-p="4"><span class="n">4</span>Horários</li>
+    <li data-p="5"><span class="n">5</span>Avisar José</li>
   </ol>
 
-  <!-- 1. entrar -->
-  <section class="caixa" id="c-entrar">
-    <h2>Entre com o seu Google</h2>
-    <p class="dica">Se aparecer <b>"O Google não verificou este app"</b>, toque em <b>Avançado</b> e depois em <b>Acessar</b>. Aparece porque este instalador é feito só para você.</p>
-    <button class="btn" id="b-entrar" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.3zM12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6A10 10 0 0 0 12 22zM6.4 14c-.2-.6-.3-1.3-.3-2s.1-1.4.3-2V7.4H3.1a10 10 0 0 0 0 9.2zM12 5.9c1.5 0 2.8.5 3.8 1.5l2.9-2.9A10 10 0 0 0 3.1 7.4L6.4 10c.8-2.3 3-4.1 5.6-4.1z"/></svg>Entrar com o Google</button>
-    <p class="erro" id="e-entrar" role="alert"></p>
+  <!-- navegador de dentro do WhatsApp/Instagram: o Google não deixa entrar por ele -->
+  <section class="caixa oculto" id="c-navegador">
+    <h2>Abra esta página no navegador</h2>
+    <p>Você abriu pelo WhatsApp ou Instagram, e o Google não deixa entrar na conta por aqui.</p>
+    <a class="btn oculto" id="a-chrome" href="#">Abrir no Chrome</a>
+    <ol class="faz" id="o-iphone">
+      <li>Toque nos <b>três pontinhos</b> ou no ícone de compartilhar no canto da tela.</li>
+      <li>Escolha <b>Abrir no Safari</b> (ou <b>Abrir no navegador</b>).</li>
+    </ol>
+    <p class="dica">Não achou? Copie o link abaixo e cole no Safari ou no Chrome.</p>
+    <div class="copiar"><p class="url">https://jrasfilho.github.io/monalisagomes/instalar/</p><button type="button" data-copia="https://jrasfilho.github.io/monalisagomes/instalar/">Copiar</button></div>
+    <button class="link" type="button" id="b-mesmoassim">Já estou no navegador, continuar</button>
   </section>
 
-  <!-- 1b. ligar a API (só se o Google pedir) -->
+  <!-- início -->
+  <section class="caixa" id="c-inicio">
+    <h2>Antes de começar</h2>
+    <ul class="precisa">
+      <li><i>1</i><span>Leva uns <b>5 minutos</b>. Pode ser no celular ou no computador.</span></li>
+      <li><i>2</i><span>Use o <b>Gmail do seu Google Agenda</b>, o mesmo em todos os passos.</span></li>
+      <li><i>3</i><span>O Google vai mostrar alguns avisos. Esta página mostra antes <b>onde tocar</b> em cada um.</span></li>
+    </ul>
+    <button class="btn" type="button" id="b-comecar">Começar</button>
+  </section>
+
+  <!-- 1. ligar a opção do Apps Script -->
+  <section class="caixa oculto" id="c-opcao">
+    <p class="etapa">Passo 1 de 5</p>
+    <h2>Ligue uma opção no Google</h2>
+    <p>É uma chave que deixa esta página instalar a agenda para você. Só precisa ligar uma vez.</p>
+    <div class="tela"><span class="q">Na página que vai abrir</span>
+      <div class="tt">Configurações</div>
+      <div class="chave"><em>API do Google Apps Script</em><span class="sw" aria-hidden="true"></span></div>
+      <div class="cinza" style="margin-top:6px">Toque na chave até ela ficar azul (ligada).</div>
+    </div>
+    <a class="btn sec" id="a-opcao" href="https://script.google.com/home/usersettings" target="_blank" rel="noopener">Abrir a opção do Google</a>
+    <p class="dica">Se o Google pedir para entrar, use o Gmail do seu Google Agenda. Se a página ficar estranha no celular, toque nos três pontinhos e marque <b>Versão para computador</b>.</p>
+    <button class="btn" type="button" id="b-liguei">Já liguei, próximo passo</button>
+  </section>
+
+  <!-- 2. entrar e instalar -->
+  <section class="caixa oculto" id="c-entrar">
+    <p class="etapa">Passo 2 de 5</p>
+    <h2>Entre com o Google para instalar</h2>
+    <p>Vai abrir uma janela do Google. Faça assim:</p>
+    <div class="telas">
+      <div class="tela"><span class="q">a</span><div class="tt">Escolha uma conta</div><span class="alvo">o Gmail do seu Google Agenda</span></div>
+      <div class="tela"><span class="q">b</span><div class="tt">O Google não verificou este app</div><div class="cinza">É normal: o app foi feito só para você.</div><span class="alvo">Avançado</span> <span class="cinza">e depois</span> <span class="alvo">Acessar Agenda da Mona (não seguro)</span></div>
+      <div class="tela"><span class="q">c</span><div class="tt">Agenda da Mona quer acessar sua Conta do Google</div><span class="caixinha"><span aria-hidden="true">✓</span>Selecionar tudo</span> <span class="cinza">e depois</span> <span class="alvo azul">Continuar</span></div>
+    </div>
+    <button class="btn" id="b-entrar" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.3zM12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6A10 10 0 0 0 12 22zM6.4 14c-.2-.6-.3-1.3-.3-2s.1-1.4.3-2V7.4H3.1a10 10 0 0 0 0 9.2zM12 5.9c1.5 0 2.8.5 3.8 1.5l2.9-2.9A10 10 0 0 0 3.1 7.4L6.4 10c.8-2.3 3-4.1 5.6-4.1z"/></svg>Entrar com o Google e instalar</button>
+    <p class="erro" id="e-entrar" role="alert"></p>
+    <button class="link" type="button" id="b-voltar1">Voltar ao passo 1</button>
+  </section>
+
+  <!-- 2b. a opção ainda não valeu -->
   <section class="caixa oculto" id="c-api">
-    <h2>Falta só uma chave do Google</h2>
-    <p>O Google pede que você ligue uma opção uma vez:</p>
-    <ol style="margin:0;padding-left:20px">
-      <li>Toque no botão abaixo.</li>
-      <li>Na página que abrir, ligue <b>"API do Google Apps Script"</b>.</li>
-      <li>Volte aqui e toque em <b>Continuar</b>.</li>
+    <p class="etapa">Passo 2 de 5</p>
+    <h2>A opção do Google ainda está desligada</h2>
+    <p>O Google avisou que a chave <b>API do Google Apps Script</b> não está ligada nesta conta.</p>
+    <ol class="faz">
+      <li>Abra a opção e confira se a chave está azul.</li>
+      <li>Veja se é o mesmo Gmail que você escolheu na janela do Google.</li>
+      <li>Espere 1 minuto e toque em <b>Tentar de novo</b>.</li>
     </ol>
     <a class="btn sec" href="https://script.google.com/home/usersettings" target="_blank" rel="noopener">Abrir a opção do Google</a>
-    <button class="btn" id="b-continuar" type="button">Já liguei, continuar</button>
-    <p class="dica">Depois de ligar, às vezes o Google leva 1 ou 2 minutos para valer. Se der erro, espere um pouco e toque de novo.</p>
+    <button class="btn" id="b-continuar" type="button">Tentar de novo</button>
   </section>
 
-  <!-- 2. instalando -->
+  <!-- 2c. instalando -->
   <section class="caixa oculto" id="c-instalando" aria-live="polite">
+    <p class="etapa">Passo 2 de 5</p>
     <h2>Instalando a sua agenda</h2>
+    <p>Não feche esta página. Leva menos de um minuto.</p>
     <ul class="lista" id="lista">
       <li data-t="arquivos"><i></i>Preparando a agenda</li>
       <li data-t="projeto"><i></i>Criando na sua conta Google</li>
@@ -95,43 +173,92 @@ h1{font-size:30px;line-height:1.15;font-weight:800;margin:26px 0 8px;letter-spac
     <button class="btn oculto" id="b-tentar" type="button">Tentar de novo</button>
   </section>
 
-  <!-- 3. pronto -->
-  <section class="caixa oculto" id="c-pronto">
-    <h2>Pronto! Agora abra o seu painel</h2>
-    <p>Na primeira vez o Google vai pedir permissão para a agenda usar o seu Google Agenda e o Maps. Escolha sua conta, toque em <b>Avançado</b>, depois em <b>Acessar Agenda da Mona</b> e em <b>Permitir</b>.</p>
-    <a class="btn" id="a-painel" href="#" target="_blank" rel="noopener">Abrir o meu painel</a>
-    <p class="dica">No painel, um passo a passo pede o endereço da clínica e os seus horários. <b>Salve o link do painel</b> (na tela inicial do celular ou nos favoritos) e não mande para ninguém.</p>
-    <div>
-      <p style="font-weight:700;margin-bottom:6px">Link para os pacientes</p>
-      <p class="url" id="t-paciente"></p>
+  <!-- 3. abrir o painel e permitir -->
+  <section class="caixa oculto" id="c-painel">
+    <p class="etapa">Passo 3 de 5</p>
+    <h2>Instalada! Agora abra o seu painel</h2>
+    <p>Na primeira vez, o Google pede permissão para a agenda usar o seu Google Agenda e o Maps. São quase as mesmas telas de antes:</p>
+    <div class="telas">
+      <div class="tela"><span class="q">a</span><div class="tt">Autorização necessária</div><span class="alvo azul">Revisar permissões</span></div>
+      <div class="tela"><span class="q">b</span><div class="tt">Escolha uma conta</div><span class="alvo">o mesmo Gmail</span></div>
+      <div class="tela"><span class="q">c</span><div class="tt">O Google não verificou este app</div><span class="alvo">Avançado</span> <span class="cinza">e depois</span> <span class="alvo">Acessar Agenda da Mona (não seguro)</span></div>
+      <div class="tela"><span class="q">d</span><div class="tt">Agenda da Mona quer acessar sua Conta do Google</div><span class="caixinha"><span aria-hidden="true">✓</span>Selecionar tudo</span> <span class="cinza">e depois</span> <span class="alvo azul">Continuar</span></div>
     </div>
-    <a class="btn sec" id="a-jose" href="#" target="_blank" rel="noopener">Mandar o link para o José</a>
-    <p class="dica oculto" id="p-atualizar" style="margin-top:4px">Saiu uma versão nova da agenda? <button type="button" id="b-atualizar" style="all:unset;color:var(--vermelho);font-weight:700;cursor:pointer;text-decoration:underline">Atualizar para a versão nova</button></p>
+    <a class="btn" id="a-painel" href="#" target="_blank" rel="noopener">Abrir o meu painel</a>
+    <p class="dica">O painel abre em outra aba. Quando terminar o passo 4 lá, volte para esta página.</p>
+  </section>
+
+  <!-- 4. configurar no painel -->
+  <section class="caixa oculto" id="c-config">
+    <p class="etapa">Passo 4 de 5</p>
+    <h2>Coloque seus horários no painel</h2>
+    <p>No painel, um passo a passo pergunta:</p>
+    <ol class="faz">
+      <li>O <b>endereço da clínica</b> (para calcular o deslocamento).</li>
+      <li>Em cada dia e turno: <b>clínica, casa do paciente</b> ou <b>fechado</b>.</li>
+      <li>O tempo de cada sessão.</li>
+    </ol>
+    <p class="dica"><b>Guarde o painel:</b> no celular, toque nos três pontinhos (ou em compartilhar) e escolha <b>Adicionar à tela inicial</b>. Não mande o link do painel para ninguém.</p>
+    <a class="btn sec" id="a-painel2" href="#" target="_blank" rel="noopener">Abrir o painel de novo</a>
+    <button class="btn" type="button" id="b-configurei">Já coloquei meus horários</button>
+  </section>
+
+  <!-- 5. avisar o José -->
+  <section class="caixa oculto" id="c-fim">
+    <p class="etapa">Passo 5 de 5</p>
+    <h2>Último passo: avise o José</h2>
+    <p>Ele liga o botão <b>Agendar</b> do seu site à sua agenda. Toque abaixo, escolha o José no WhatsApp e envie.</p>
+    <a class="btn" id="a-jose" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s1 2.5 1.1 2.7c.1.2 1.9 2.9 4.6 4 1.7.7 2.4.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.2z"/></svg>Mandar o link para o José</a>
+    <div>
+      <p class="rotulo">Link para os seus pacientes marcarem</p>
+      <div class="copiar"><p class="url" id="t-paciente"></p><button type="button" id="b-copia-paciente">Copiar</button></div>
+    </div>
+    <p class="dica">Pode colocar esse link na bio do WhatsApp e do Instagram. Para voltar ao painel depois, abra esta mesma página neste aparelho: ela lembra de tudo.</p>
+    <a class="btn sec" id="a-painel3" href="#" target="_blank" rel="noopener">Abrir o meu painel</a>
+    <p class="dica oculto" id="p-atualizar">Saiu uma versão nova da agenda? <button type="button" class="link" id="b-atualizar">Atualizar para a versão nova</button></p>
   </section>
 </main>
 
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
 {
-/* ID do cliente OAuth (Google Cloud, tipo "Aplicativo da Web", origem https://jrasfilho.github.io). */
-const CLIENT_ID = '';
-const WHATS_JOSE = ''; // número do José com DDI, só dígitos (ex.: 5579999999999); vazio abre o WhatsApp para escolher
+/* ID do cliente OAuth: projeto "Agenda da Mona" no Google Cloud (conta do José), tipo Aplicativo da Web, origem https://jrasfilho.github.io. */
+const CLIENT_ID = '606365118090-bff7tt954n78rohc8uq9c64a0cq0hg0c.apps.googleusercontent.com';
+const WHATS_JOSE = ''; // número do José com DDI, só dígitos (ex.: 5579999999999); vazio abre o WhatsApp para ela escolher o contato
 const ESCOPOS = 'https://www.googleapis.com/auth/script.projects https://www.googleapis.com/auth/script.deployments';
 const API = 'https://script.googleapis.com/v1/';
 const GUARDA = 'mona_instalacao';
 const $ = s => document.querySelector(s);
+const TELAS = ['c-navegador', 'c-inicio', 'c-opcao', 'c-entrar', 'c-api', 'c-instalando', 'c-painel', 'c-config', 'c-fim'];
 let token = null;
 
 const ler = () => { try { return JSON.parse(localStorage.getItem(GUARDA) || 'null'); } catch (e) { return null; } };
-const gravar = v => { try { localStorage.setItem(GUARDA, JSON.stringify(v)); } catch (e) {} };
+const gravar = v => { try { localStorage.setItem(GUARDA, JSON.stringify(Object.assign({}, ler(), v))); } catch (e) {} };
 
 function passo(n) {
   document.querySelectorAll('#passos li').forEach(li => {
     const p = +li.dataset.p; li.classList.toggle('feito', p < n); li.classList.toggle('agora', p === n);
   });
 }
-function mostra(id) { ['c-entrar', 'c-api', 'c-instalando', 'c-pronto'].forEach(c => $('#' + c).classList.toggle('oculto', c !== id)); }
+function mostra(id, n) {
+  TELAS.forEach(c => $('#' + c).classList.toggle('oculto', c !== id));
+  if (n !== undefined) passo(n);
+  const cx = $('#' + id); if (cx && cx.getBoundingClientRect().top < 0) cx.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
 function marca(t, estado) { const li = $('#lista [data-t="' + t + '"]'); li.classList.remove('vai', 'ok'); if (estado) li.classList.add(estado); }
+
+async function copia(texto, botao) {
+  try { await navigator.clipboard.writeText(texto); }
+  catch (e) { const t = document.createElement('textarea'); t.value = texto; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); } catch (x) {} t.remove(); }
+  const antes = botao.textContent; botao.textContent = 'Copiado'; setTimeout(() => { botao.textContent = antes; }, 1800);
+}
+
+/* WebView do WhatsApp, Instagram, Facebook etc.: o Google bloqueia o login nelas */
+function dentroDeApp() {
+  const ua = navigator.userAgent || '';
+  if (/Instagram|FBAN|FBAV|FB_IAB|WhatsApp|Line\/|Snapchat|musical_ly|TikTok|; wv\)/i.test(ua)) return true;
+  return /iPhone|iPad|iPod/.test(ua) && !/Safari\//.test(ua) && !/CriOS|FxiOS|EdgiOS/.test(ua);
+}
 
 async function chama(metodo, caminho, corpo) {
   const r = await fetch(API + caminho, { method: metodo, headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' }, body: corpo ? JSON.stringify(corpo) : undefined });
@@ -139,7 +266,7 @@ async function chama(metodo, caminho, corpo) {
   if (!r.ok) { const e = new Error((j.error && j.error.message) || ('Erro ' + r.status)); e.status = r.status; throw e; }
   return j;
 }
-const apiDesligada = e => /has not enabled the Apps Script API|not been used in project|Apps Script API/i.test(e.message);
+const apiDesligada = e => e.status === 403 && /Apps Script API|usersettings/i.test(e.message);
 
 async function arquivos(chave) {
   const nomes = [['Code', 'SERVER_JS', 'Code.gs'], ['Agendar', 'HTML', 'Agendar.html'], ['Admin', 'HTML', 'Admin.html'], ['appsscript', 'JSON', 'appsscript.json']];
@@ -152,17 +279,17 @@ async function arquivos(chave) {
 }
 
 async function instalar(atualizar) {
-  mostra('c-instalando'); passo(2); $('#e-instalar').textContent = ''; $('#b-tentar').classList.add('oculto');
+  mostra('c-instalando', 2); $('#e-instalar').textContent = ''; $('#b-tentar').classList.add('oculto');
   ['arquivos', 'projeto', 'envio', 'publicar'].forEach(t => marca(t));
-  const antes = ler();
+  const antes = ler() || {};
   let etapa = 'arquivos';
   try {
     marca('arquivos', 'vai');
-    const chave = (antes && antes.chave && (atualizar || !antes.url)) ? antes.chave : Array.from(crypto.getRandomValues(new Uint8Array(12)), b => b.toString(16).padStart(2, '0')).join('');
+    const chave = antes.chave || Array.from(crypto.getRandomValues(new Uint8Array(12)), b => b.toString(16).padStart(2, '0')).join('');
     const files = await arquivos(chave); marca('arquivos', 'ok');
     etapa = 'projeto'; marca('projeto', 'vai');
     // reaproveita o projeto de uma tentativa que parou no meio (ou o já instalado, ao atualizar)
-    let scriptId = antes && antes.scriptId && (atualizar || !antes.url) ? antes.scriptId : null;
+    let scriptId = antes.scriptId && (atualizar || !antes.url) ? antes.scriptId : null;
     if (!scriptId) { scriptId = (await chama('POST', 'projects', { title: 'Agenda da Mona' })).scriptId; gravar({ scriptId, chave }); }
     marca('projeto', 'ok');
     etapa = 'envio'; marca('envio', 'vai');
@@ -171,54 +298,83 @@ async function instalar(atualizar) {
     marca('envio', 'ok');
     etapa = 'publicar'; marca('publicar', 'vai');
     const cfg = { scriptId, versionNumber: v.versionNumber, manifestFileName: 'appsscript', description: 'Agenda da Mona' };
-    const d = atualizar && antes && antes.deploymentId
+    const d = atualizar && antes.deploymentId
       ? await chama('PUT', 'projects/' + scriptId + '/deployments/' + antes.deploymentId, { deploymentConfig: cfg })
       : await chama('POST', 'projects/' + scriptId + '/deployments', cfg);
     const web = (d.entryPoints || []).find(p => p.entryPointType === 'WEB_APP');
     if (!web || !web.webApp || !web.webApp.url) throw new Error('O Google não devolveu o link da agenda.');
     marca('publicar', 'ok');
-    gravar({ scriptId, deploymentId: d.deploymentId, url: web.webApp.url, chave });
-    pronto();
+    gravar({ scriptId, deploymentId: d.deploymentId, url: web.webApp.url, chave, etapa: atualizar ? (antes.etapa || 'painel') : 'painel' });
+    setTimeout(retoma, 600);
   } catch (e) {
-    if (apiDesligada(e)) { mostra('c-api'); passo(2); return; }
+    if (apiDesligada(e)) { mostra('c-api', 2); return; }
     marca(etapa);
     $('#e-instalar').textContent = e.status === 401 ? 'Sua entrada no Google expirou. Toque em Tentar de novo.' : 'Não deu certo: ' + e.message;
     $('#b-tentar').classList.remove('oculto');
   }
 }
 
-function pronto() {
-  const s = ler(); if (!s || !s.url) return;
-  mostra('c-pronto'); passo(3);
-  $('#a-painel').href = s.url + '?admin=' + s.chave;
+function links(s) {
+  const painel = s.url + '?admin=' + s.chave;
+  ['#a-painel', '#a-painel2', '#a-painel3'].forEach(id => { $(id).href = painel; });
   $('#t-paciente').textContent = s.url;
-  const msg = 'José, a agenda está instalada! Link para os pacientes: ' + s.url;
+  const msg = 'Oi, José! Instalei a agenda. Este é o link para os pacientes marcarem: ' + s.url;
   $('#a-jose').href = 'https://wa.me/' + WHATS_JOSE + '?text=' + encodeURIComponent(msg);
   $('#p-atualizar').classList.toggle('oculto', !s.deploymentId);
 }
 
+/* volta para onde ela parou */
+function retoma() {
+  const s = ler();
+  if (!s || !s.url) return false;
+  links(s);
+  $('#titulo').textContent = 'Sua agenda está instalada';
+  $('#subtitulo').textContent = 'Siga de onde parou.';
+  if (s.etapa === 'fim') mostra('c-fim', 5);
+  else if (s.etapa === 'config') mostra('c-config', 4);
+  else mostra('c-painel', 3);
+  return true;
+}
+
 function entrar(depois) {
   $('#e-entrar').textContent = '';
-  if (!CLIENT_ID) { $('#e-entrar').textContent = 'O instalador ainda não foi ligado ao Google. Fale com o José.'; return; }
-  if (!window.google || !google.accounts || !google.accounts.oauth2) { $('#e-entrar').textContent = 'O Google ainda está carregando. Tente de novo em alguns segundos.'; return; }
+  if (!window.google || !google.accounts || !google.accounts.oauth2) { $('#e-entrar').textContent = 'O Google ainda está carregando. Espere alguns segundos e toque de novo.'; return; }
   google.accounts.oauth2.initTokenClient({
     client_id: CLIENT_ID, scope: ESCOPOS, prompt: '',
     callback: r => {
-      if (r.error || !r.access_token) { $('#e-entrar').textContent = 'O Google não deu a permissão. Tente de novo e toque em Permitir.'; return; }
-      if (!google.accounts.oauth2.hasGrantedAllScopes(r, ...ESCOPOS.split(' '))) { $('#e-entrar').textContent = 'Marque todas as permissões que o Google mostrar e tente de novo.'; return; }
+      if (r.error || !r.access_token) { mostra('c-entrar', 2); $('#e-entrar').textContent = 'O Google não deu a permissão. Toque de novo e, no fim, em Continuar.'; return; }
+      if (!google.accounts.oauth2.hasGrantedAllScopes(r, ...ESCOPOS.split(' '))) { mostra('c-entrar', 2); $('#e-entrar').textContent = 'Faltou marcar as permissões. Toque de novo e marque Selecionar tudo.'; return; }
       token = r.access_token; depois();
     },
-    error_callback: () => { $('#e-entrar').textContent = 'A janela do Google foi fechada. Toque de novo em Entrar com o Google.'; }
+    error_callback: () => { mostra('c-entrar', 2); $('#e-entrar').textContent = 'A janela do Google foi fechada. Toque de novo em Entrar com o Google.'; }
   }).requestAccessToken();
 }
 
+$('#b-comecar').onclick = () => mostra('c-opcao', 1);
+$('#b-liguei').onclick = () => mostra('c-entrar', 2);
+$('#b-voltar1').onclick = () => mostra('c-opcao', 1);
 $('#b-entrar').onclick = () => entrar(() => instalar(false));
 $('#b-continuar').onclick = () => (token ? instalar(false) : entrar(() => instalar(false)));
 $('#b-tentar').onclick = () => entrar(() => instalar(false));
-$('#b-atualizar').onclick = () => { mostra('c-entrar'); passo(1); entrar(() => instalar(true)); };
+$('#a-painel').addEventListener('click', () => { gravar({ etapa: 'config' }); setTimeout(() => mostra('c-config', 4), 400); });
+$('#b-configurei').onclick = () => { gravar({ etapa: 'fim' }); mostra('c-fim', 5); };
+$('#a-jose').addEventListener('click', () => setTimeout(() => passo(6), 400));
+$('#b-copia-paciente').onclick = e => copia($('#t-paciente').textContent, e.currentTarget);
+document.querySelectorAll('[data-copia]').forEach(b => { b.onclick = () => copia(b.dataset.copia, b); });
+$('#b-atualizar').onclick = () => { mostra('c-entrar', 2); entrar(() => instalar(true)); };
+$('#b-mesmoassim').onclick = () => { if (!retoma()) mostra('c-inicio', 1); };
 
 passo(1);
-if (ler()) pronto();
+if (dentroDeApp()) {
+  const android = /Android/i.test(navigator.userAgent);
+  if (android) {
+    $('#a-chrome').href = 'intent://' + location.host + location.pathname + '#Intent;scheme=https;package=com.android.chrome;end';
+    $('#a-chrome').classList.remove('oculto'); $('#o-iphone').classList.add('oculto');
+  }
+  mostra('c-navegador', 1);
+} else if (!retoma()) {
+  mostra('c-inicio', 1);
+}
 }
 </script>
 </body>
