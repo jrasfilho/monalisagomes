@@ -119,13 +119,12 @@ ol.faz{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:6px}
     <p class="etapa">Passo 1 de 5</p>
     <h2>Ligue uma opção no Google</h2>
     <p>É uma chave que deixa esta página instalar a agenda para você. Só precisa ligar uma vez.</p>
-    <div class="tela"><span class="q">Na página que vai abrir</span>
-      <div class="tt">Configurações</div>
-      <div class="chave"><em>API do Google Apps Script</em><span class="sw" aria-hidden="true"></span></div>
-      <div class="cinza" style="margin-top:6px">Toque na chave até ela ficar azul (ligada).</div>
+    <div class="telas">
+      <div class="tela"><span class="q">a</span><div class="tt">Configurações</div><span class="alvo" style="color:#202124">Google Apps Script API<br><span class="cinza" style="font-weight:400">Desativado</span></span><div class="cinza" style="margin-top:6px">Toque nesse texto. No celular ele aparece bem pequeno, no alto da página.</div></div>
+      <div class="tela"><span class="q">b</span><div class="tt">Google Apps Script API</div><div class="chave"><em>Ligue a chave</em><span class="sw" aria-hidden="true"></span></div><div class="cinza" style="margin-top:6px">Ela fica azul e aparece <b>Ativado</b>.</div></div>
     </div>
     <a class="btn sec" id="a-opcao" href="https://script.google.com/home/usersettings" target="_blank" rel="noopener">Abrir a opção do Google</a>
-    <p class="dica">Se o Google pedir para entrar, use o Gmail do seu Google Agenda. Se a página ficar estranha no celular, toque nos três pontinhos e marque <b>Versão para computador</b>.</p>
+    <p class="dica">Se o Google pedir para entrar, use o Gmail do seu Google Agenda. Depois de ligar, feche aquela aba e volte para esta.</p>
     <button class="btn" type="button" id="b-liguei">Já liguei, próximo passo</button>
   </section>
 
@@ -148,7 +147,7 @@ ol.faz{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:6px}
   <section class="caixa oculto" id="c-api">
     <p class="etapa">Passo 2 de 5</p>
     <h2>A opção do Google ainda está desligada</h2>
-    <p>O Google avisou que a chave <b>API do Google Apps Script</b> não está ligada nesta conta.</p>
+    <p>O Google avisou que a chave <b>Google Apps Script API</b> não está ligada nesta conta.</p>
     <ol class="faz">
       <li>Abra a opção e confira se a chave está azul.</li>
       <li>Veja se é o mesmo Gmail que você escolheu na janela do Google.</li>
