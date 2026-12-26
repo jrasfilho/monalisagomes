@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Agendar com a Monalisa Gomes, fisioterapeuta</title>
+<meta name="description" content="Escolha o dia e o horário da sua sessão, em casa ou na Clínica HIB.">
+<meta property="og:title" content="Agendar com a Monalisa">
+<meta property="og:description" content="Escolha o dia e o horário da sua sessão de fisioterapia, em casa ou na Clínica HIB.">
+<meta property="og:image" content="https://jrasfilho.github.io/monalisagomes/img/compartilhar.jpg">
+<meta property="og:url" content="https://jrasfilho.github.io/monalisagomes/agendar/">
+<link rel="icon" href="../img/icone.png">
+<meta name="theme-color" content="#163650">
+<style>
+  html, body { margin: 0; height: 100%; background: #F4F4F2; }
+  iframe { display: block; width: 100%; height: 100dvh; border: 0; }
+  .sem { font: 17px/1.5 "Nunito", system-ui, sans-serif; color: #163650; max-width: 30rem; margin: 20vh auto 0; padding: 0 20px; }
+  .sem a { color: #D31D28; font-weight: 700; }
+</style>
+</head>
+<body>
+<!-- Link curto só de agendamento (para a bio do WhatsApp e do Instagram).
+     Mostra a agenda do Google Apps Script dentro desta página, sem a faixa do Google em cima. -->
+<script>
+  var LINK_AGENDA = ""; // cole aqui a URL .../exec do Apps Script (a mesma do site/index.html)
+  if (LINK_AGENDA) {
+    document.write('<iframe src="' + LINK_AGENDA + '" title="Agendar com a Monalisa" allow="clipboard-write"></iframe>');
+  } else {
+    document.write('<p class="sem">A agenda online ainda não está no ar. Para marcar agora, <a href="https://wa.me/message/JAMPS2BXXSYCP1">fale com a Monalisa no WhatsApp</a>.</p>');
+  }
+</script>
+</body>
+</html>
