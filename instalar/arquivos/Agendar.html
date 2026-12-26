@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#163650">
+<title>Agendar com a Monalisa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Telas desenhadas no FigCraft: design/monadafisio-telas.figcraft */
+:root{--paper:#F4F4F2;--paper-2:#E6ECF1;--paper-3:#FFFFFF;--rose:#F7E3E4;--ink:#163650;--ink-2:#3A566C;--muted:#5C6F80;--rule:#D3DAE0;--sun:#D31D28;--sun-2:#A9161F;--pen:#163650;--focus:#1F63A0;--ok:#2E7D4F;--erro:#B3261E;--casa:#F7E3E4;--casa-ink:#8E1219;--clin:#DCE7F0;--clin-ink:#163650;--vinho:#5F1017;--claro:#C9D6E2;--dim:rgb(20 50 67 / .62)}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.5 "Nunito",system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+.app{max-width:520px;min-height:100dvh;margin:0 auto;display:flex;flex-direction:column}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* cabeçalho */
+.cab{padding:calc(8px + env(safe-area-inset-top)) 20px 4px}
+.topo{display:flex;align-items:center;justify-content:space-between;min-height:44px}
+.voltar{min-height:44px;padding:0 8px 0 0;background:none;border:0;color:var(--pen);font-weight:500;font-size:15px;cursor:pointer}
+.voltar[hidden]{display:block;visibility:hidden}
+.contador{font-size:13px;color:var(--muted)}
+.marca{display:flex;align-items:center;gap:12px;margin-top:6px}
+.avatar{flex:0 0 48px;height:40px;display:grid;place-items:center}.avatar img{height:40px;width:auto}
+.marca b{display:block;font:800 20px/1.2 "Nunito",sans-serif}
+.marca small{display:block;font-size:13px;color:var(--muted)}
+.prog{display:flex;gap:6px;margin-top:14px}
+.prog i{flex:1;height:4px;border-radius:2px;background:var(--paper-2);transition:background .3s}
+.prog i.on{background:var(--pen)}
+.prog[hidden]{display:none}
+
+/* passos */
+.passo{display:none;flex:1;flex-direction:column}
+.passo.ativo{display:flex;animation:entra .28s cubic-bezier(.16,1,.3,1)}
+@keyframes entra{from{opacity:0;transform:translateX(12px)}}
+.corpo{flex:1;padding:18px 20px 24px;display:flex;flex-direction:column;gap:22px}
+h1,h2{font:800 30px/1.2 "Nunito",sans-serif;margin:0}
+h1:focus,h2:focus{outline:none}
+.sub{color:var(--ink-2);font-size:15px;line-height:1.45;margin:6px 0 0}
+.nota{color:var(--muted);font-size:14px;margin:0}
+.rodape{position:sticky;bottom:0;padding:14px 20px calc(26px + env(safe-area-inset-bottom));background:var(--paper-3);display:flex;flex-direction:column;gap:10px;box-shadow:0 -1px 0 var(--rule)}
+.rodape .quando{text-align:center;font-weight:600;font-size:15px;margin:0;min-height:22px}
+.rodape .miudo{text-align:center;font-size:13px;color:var(--muted);margin:0}
+
+/* botões */
+.btn{display:flex;width:100%;min-height:52px;align-items:center;justify-content:center;gap:8px;padding:0 24px;border-radius:999px;border:1.5px solid var(--sun);background:var(--sun);color:#fff;font:600 17px/1 "Nunito",sans-serif;text-decoration:none;cursor:pointer;transition:background .15s,transform .1s}
+.btn:hover{background:var(--sun-2);border-color:var(--sun-2)}
+.btn:active{transform:scale(.98)}
+.btn:disabled{background:var(--paper-2);border-color:var(--paper-2);color:var(--muted);cursor:not-allowed}
+.btn.sec{background:var(--paper-3);border-color:var(--ink)}
+.btn.sec:hover{background:var(--paper-2)}
+.btn[aria-busy=true]::before{content:"";width:16px;height:16px;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;animation:gira .7s linear infinite}
+@keyframes gira{to{transform:rotate(1turn)}}
+
+/* 1. onde */
+.opcoes{display:grid;gap:12px}
+.volta{padding:18px;border-radius:22px;background:var(--ink);color:#fff;display:flex;flex-direction:column;gap:10px}
+.volta p{margin:0}.volta .oi{font:800 24px/1.2 "Nunito",sans-serif}
+.volta .onde{font-size:15px;color:var(--claro)}
+.volta .btn{background:var(--paper-3);border-color:var(--paper-3);color:var(--ink)}
+.volta .link{color:#fff}
+.volta .link{align-self:flex-start;min-height:36px}
+.ou{margin:4px 0 -8px;font-size:14px;font-weight:600;color:var(--muted)}
+.lembrar{display:flex;gap:12px;align-items:flex-start;font-size:14px;line-height:1.43;color:var(--ink-2);cursor:pointer}
+.lembrar input{flex:0 0 22px;width:22px;height:22px;min-height:0;margin:0;accent-color:var(--pen)}
+.opcao{display:flex;align-items:center;gap:14px;width:100%;padding:18px;text-align:left;border-radius:var(--r-card);border:1px solid var(--rule);background:var(--paper-3);cursor:pointer;transition:border-color .15s,background .15s}
+.opcao:hover{border-color:var(--pen)}
+.opcao[aria-checked=true]{background:var(--paper-2);border:2px solid var(--pen);padding:17px}
+.opcao .ic{flex:0 0 52px;height:52px;border-radius:18px;display:grid;place-items:center;background:var(--casa);color:var(--casa-ink)}
+.opcao .ic.clin{background:var(--clin);color:var(--clin-ink)}
+.opcao .ic svg{width:26px;height:26px}
+.opcao .tx{flex:1}
+.opcao b{display:block;font-size:19px;font-weight:600;line-height:1.3}
+.opcao span{display:block;font-size:14px;line-height:1.43;color:var(--ink-2)}
+.radio{flex:0 0 26px;height:26px;border-radius:50%;border:2px solid var(--rule);background:var(--paper-3);display:grid;place-items:center}
+.opcao[aria-checked=true] .radio{border-color:var(--pen);background:var(--pen)}
+.opcao[aria-checked=true] .radio::after{content:"";width:12px;height:12px;border-radius:50%;background:var(--paper-3)}
+
+/* campos */
+.campo{display:flex;flex-direction:column;gap:6px}
+.campo label{font-weight:600;font-size:14px}
+.campo label small{font-weight:400;color:var(--muted)}
+input,textarea{width:100%;min-height:52px;font:inherit;padding:12px 16px;border:1px solid var(--rule);border-radius:14px;background:var(--paper-3);color:var(--ink)}
+input::placeholder,textarea::placeholder{color:var(--muted)}
+input:focus,textarea:focus{border:2px solid var(--focus);padding:11px 15px;outline:none}
+input[aria-invalid=true]{border:2px solid var(--erro);padding:11px 15px}
+.campo.certo input{border:2px solid var(--ok);padding:11px 15px}
+textarea{min-height:96px;resize:vertical}
+.dica{font-size:13px;color:var(--muted);margin:0;min-height:0}
+.dica.erro{color:var(--erro);font-weight:500}
+.dica.certo{color:var(--ok);font-weight:500}
+details.mais{border-radius:14px}
+details.mais summary{display:flex;align-items:center;gap:10px;min-height:48px;color:var(--pen);font-weight:600;font-size:15px;cursor:pointer;list-style:none}
+details.mais summary::-webkit-details-marker{display:none}
+details.mais summary::before{content:"+";flex:0 0 28px;height:28px;border-radius:50%;border:1.5px solid var(--pen);display:grid;place-items:center;font-size:18px;line-height:1}
+details.mais[open] summary::before{content:"−"}
+details.mais .dentro{display:flex;flex-direction:column;gap:16px;padding-top:8px}
+
+/* 3. dia e hora */
+.dias{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 8px;margin:0 -20px;padding-inline:20px;scroll-snap-type:x mandatory;scroll-padding-inline:20px;scrollbar-width:none}
+.dias::-webkit-scrollbar{display:none}
+.dia{flex:0 0 60px;height:68px;scroll-snap-align:start;border-radius:18px;border:1px solid var(--rule);background:var(--paper-3);display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer}
+.dia small{font-size:13px;font-weight:500;line-height:1.2}
+.dia b{font:800 22px/1.1 "Nunito",sans-serif}
+.dia[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--paper-3)}
+.grupo h3{margin:0 0 10px;font-size:14px;font-weight:600;color:var(--muted)}
+.grupo+.grupo{margin-top:18px}
+.horas{display:flex;flex-wrap:wrap;gap:10px}
+.hora{flex:0 0 calc((100% - 20px)/3);min-height:48px;border-radius:999px;border:1px solid var(--rule);background:var(--paper-3);font-weight:600;font-size:17px;cursor:pointer}
+.hora:hover{border-color:var(--pen)}
+.hora[aria-pressed=true]{background:var(--ink);border:2px solid var(--ink);color:#fff}
+.esqueleto{display:flex;flex-wrap:wrap;gap:10px}
+.esqueleto i{flex:0 0 calc((100% - 20px)/3);height:48px;border-radius:999px;background:var(--paper-2);animation:pulsa 1.2s ease-in-out infinite}
+@keyframes pulsa{50%{opacity:.45}}
+.vazio{padding:18px;border-radius:18px;background:var(--paper-3);border:1.5px dashed var(--rule);display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.vazio p{margin:0}
+.link{background:none;border:0;padding:0;min-height:44px;color:var(--pen);font-weight:600;font-size:15px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.alerta{padding:14px 16px;border-radius:14px;border:2px solid var(--erro);color:var(--erro);background:var(--paper-3);font-weight:500;font-size:15px;margin:0}
+
+/* 4. dados */
+.resumo{display:flex;align-items:center;gap:12px;padding:16px;border-radius:18px;background:var(--paper-2)}
+.resumo .ln{flex:1}
+.resumo p{margin:0;font-size:15px;color:var(--ink-2)}
+.resumo p:first-child{font-size:16px;font-weight:600;color:var(--ink)}
+.check{display:flex;gap:12px;align-items:flex-start;font-size:14px;line-height:1.43;color:var(--ink-2);cursor:pointer}
+.check input{flex:0 0 26px;width:26px;height:26px;min-height:0;margin:0;accent-color:var(--pen)}
+.isca{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+
+/* 5. pronto */
+.selo{width:96px;height:96px;border-radius:50%;background:var(--sun);color:#fff;display:grid;place-items:center}
+.selo svg{width:44px;height:44px}
+.selo path{stroke-dasharray:40;stroke-dashoffset:40;animation:traco .5s .15s ease-out forwards}
+@keyframes traco{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}.selo path{stroke-dashoffset:0}}
+@media (min-width:600px){.app{min-height:auto;margin:24px auto;border-radius:28px;overflow:clip;background:var(--paper);box-shadow:0 0 0 1px var(--rule)}.rodape{position:static}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="cab">
+    <div class="topo">
+      <button class="voltar" id="voltar" type="button" hidden>‹ Voltar</button>
+      <span class="contador" id="contador" aria-live="polite"></span>
+    </div>
+    <div class="marca">
+      <div class="avatar" aria-hidden="true"><img src="data:image/png;base64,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" alt=""></div>
+      <div><b>Monalisa Gomes</b><small>Fisioterapeuta ortopédica e esportiva</small></div>
+    </div>
+    <div class="prog" id="prog" aria-hidden="true"></div>
+  </header>
+
+  <!-- 1. onde -->
+  <section class="passo ativo" id="p-tipo" aria-labelledby="h-tipo">
+    <div class="corpo">
+      <div class="volta" id="volta" hidden>
+        <p class="oi">Oi de novo, <span id="volta-nome"></span>!</p>
+        <p class="onde" id="volta-onde"></p>
+        <button class="btn" type="button" id="volta-ok">Marcar no mesmo lugar</button>
+        <button class="link" type="button" id="volta-sair">Não sou eu</button>
+      </div>
+      <h1 id="h-tipo" tabindex="-1">Onde vai ser o atendimento?</h1>
+      <div class="opcoes" role="radiogroup" aria-labelledby="h-tipo">
+        <button type="button" class="opcao" role="radio" aria-checked="false" data-modo="domiciliar">
+          <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/></svg></span>
+          <span class="tx"><b>Na minha casa</b><span>Vou até você, em qualquer bairro de Aracaju.</span></span>
+          <span class="radio" aria-hidden="true"></span>
+        </button>
+        <button type="button" class="opcao" role="radio" aria-checked="false" data-modo="consultorio">
+          <span class="ic clin" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 6v12M6 12h12"/></svg></span>
+          <span class="tx"><b id="nome-clinica">Na Clínica HIB</b><span id="txt-clinica">Atendimento no consultório, com aparelhos.</span></span>
+          <span class="radio" aria-hidden="true"></span>
+        </button>
+      </div>
+      <p class="nota">Leva uns 2 minutos e não precisa criar conta.</p>
+    </div>
+  </section>
+
+  <!-- 2. endereço (só em casa) -->
+  <form class="passo" id="p-end" aria-labelledby="h-end" novalidate>
+    <div class="corpo">
+      <div><h2 id="h-end" tabindex="-1">Onde você está?</h2>
+        <p class="sub">Uso o endereço só para planejar o caminho até você.</p></div>
+      <div class="campo"><label for="rua">Rua e número</label>
+        <input id="rua" autocomplete="address-line1" placeholder="Ex.: Rua Pacatuba, 254" aria-describedby="rua-d">
+        <p class="dica" id="rua-d"></p></div>
+      <div class="campo" id="c-bairro"><label for="bairro">Bairro</label>
+        <input id="bairro" autocomplete="address-level3" aria-describedby="bairro-d">
+        <p class="dica" id="bairro-d"></p></div>
+      <details class="mais"><summary>Complemento ou ponto de referência</summary>
+        <div class="dentro">
+          <div class="campo"><label for="compl">Complemento <small>(opcional)</small></label><input id="compl" autocomplete="address-line2" placeholder="Apto 302, bloco B"></div>
+          <div class="campo"><label for="ref">Ponto de referência <small>(opcional)</small></label><input id="ref" placeholder="Perto da padaria"></div>
+        </div></details>
+    </div>
+    <div class="rodape"><button class="btn" type="submit" id="b-end">Ver horários</button></div>
+  </form>
+
+  <!-- 3. dia e hora -->
+  <section class="passo" id="p-hora" aria-labelledby="h-hora">
+    <div class="corpo">
+      <div><h2 id="h-hora" tabindex="-1">Escolha o dia e o horário</h2>
+        <p class="sub" id="dur-txt"></p></div>
+      <div class="dias" id="dias" role="group" aria-label="Dias disponíveis"></div>
+      <div id="horas-area" aria-live="polite"></div>
+    </div>
+    <div class="rodape">
+      <p class="quando" id="quando-txt" aria-live="polite"></p>
+      <button class="btn" type="button" id="b-hora" disabled>Continuar</button>
+    </div>
+  </section>
+
+  <!-- 4. dados -->
+  <form class="passo" id="p-dados" aria-labelledby="h-dados" novalidate>
+    <div class="corpo">
+      <h2 id="h-dados" tabindex="-1">Quase lá</h2>
+      <div class="resumo"><div class="ln" id="resumo"></div><button type="button" class="link" id="alterar">Alterar</button></div>
+      <div class="campo"><label for="nome">Seu nome</label>
+        <input id="nome" autocomplete="name" aria-describedby="nome-d"><p class="dica" id="nome-d"></p></div>
+      <div class="campo"><label for="tel">WhatsApp</label>
+        <input id="tel" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="(79) 99999-1234" aria-describedby="tel-d">
+        <p class="dica" id="tel-d">Vou confirmar o horário por aqui.</p></div>
+      <details class="mais"><summary>Contar o que está sentindo</summary>
+        <div class="dentro">
+          <div class="campo"><label for="queixa">O que está sentindo? <small>(opcional)</small></label>
+            <textarea id="queixa" maxlength="500" placeholder="Ex.: dor no joelho depois da corrida"></textarea></div>
+          <div class="campo"><label for="nasc">Data de nascimento <small>(opcional)</small></label><input id="nasc" type="date"></div>
+        </div></details>
+      <div class="isca" aria-hidden="true"><label for="site">Site</label><input id="site" tabindex="-1" autocomplete="off"></div>
+      <div class="campo">
+        <label class="check"><input type="checkbox" id="lgpd" aria-describedby="lgpd-d"> Autorizo a Monalisa a usar estes dados só para o meu atendimento.</label>
+        <p class="dica" id="lgpd-d"></p></div>
+      <label class="lembrar"><input type="checkbox" id="lembrar"> Lembrar meus dados neste celular para marcar mais rápido da próxima vez.</label>
+      <div id="dados-msg" aria-live="assertive"></div>
+    </div>
+    <div class="rodape"><button class="btn" type="submit" id="b-agendar">Confirmar agendamento</button></div>
+  </form>
+
+  <!-- 5. pronto -->
+  <section class="passo" id="p-ok" aria-labelledby="h-ok">
+    <div class="corpo">
+      <div class="selo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+      <div><h2 id="h-ok" tabindex="-1">Está marcado!</h2>
+        <p class="sub">A Monalisa vai te chamar no WhatsApp para confirmar.</p></div>
+      <div class="resumo"><div class="ln" id="ok-resumo"></div></div>
+    </div>
+    <div class="rodape">
+      <a class="btn" id="ok-agenda" href="#" target="_blank" rel="noopener">Salvar na minha agenda</a>
+      <a class="btn sec" id="ok-zap" href="#" target="_blank" rel="noopener">Falar com a Monalisa</a>
+      <p class="miudo">Precisa remarcar? Avise pelo WhatsApp com 1 dia de antecedência.</p>
+    </div>
+  </section>
+</div>
+
+<script>
+const run = (fn, ...args) => new Promise((ok, falha) => {
+  if (window.google && google.script && google.script.run) {
+    google.script.run.withSuccessHandler(ok).withFailureHandler(e => falha(e.message || String(e)))[fn](...args);
+  } else { setTimeout(() => { try { ok(MOCK[fn](...args)); } catch (e) { falha(e.message); } }, 450); }
+});
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const S = { modo: null, local: null, endereco: null, data: null, hora: null, cfg: null, hist: [] };
+const WHATS = 'https://wa.me/message/JAMPS2BXXSYCP1';
+
+/* navegação e progresso */
+const PASSOS = () => S.modo === 'consultorio' ? ['p-tipo', 'p-hora', 'p-dados'] : ['p-tipo', 'p-end', 'p-hora', 'p-dados'];
+function ir(id, volta) {
+  const atual = $('.passo.ativo');
+  if (!volta && atual && atual.id !== id) S.hist.push(atual.id);
+  $$('.passo').forEach(p => p.classList.toggle('ativo', p.id === id));
+  const lista = PASSOS(), n = lista.indexOf(id) + 1, fim = id === 'p-ok';
+  $('#prog').hidden = fim;
+  $('#prog').innerHTML = lista.map((_, i) => `<i class="${i < n ? 'on' : ''}"></i>`).join('');
+  $('#contador').textContent = n > 0 && !fim ? `Passo ${n} de ${lista.length}` : '';
+  $('#voltar').hidden = id === 'p-tipo' || fim;
+  window.scrollTo(0, 0);
+  if (!atual || atual.id === id) return; // na abertura o foco fica no começo da página
+  const h = $('#' + id + ' h1, #' + id + ' h2'); if (h) h.focus({ preventScroll: true });
+}
+$('#voltar').onclick = () => { const v = S.hist.pop(); if (v) ir(v, true); };
+ir('p-tipo', true);
+
+function dica(campo, msg, tipo) {
+  const inp = $('#' + campo), d = $('#' + campo + '-d');
+  d.textContent = msg || ''; d.className = 'dica' + (tipo ? ' ' + tipo : '');
+  if (tipo === 'erro') inp.setAttribute('aria-invalid', 'true'); else inp.removeAttribute('aria-invalid');
+  return !tipo || tipo !== 'erro';
+}
+function ocupado(b, sim, texto) { b.disabled = sim; b.setAttribute('aria-busy', sim); if (texto) b.textContent = texto; }
+
+run('configPublica').then(c => {
+  S.cfg = c;
+  if (c.clinica) $('#nome-clinica').textContent = 'Na ' + c.clinica;
+  if (c.clinicaEndereco) $('#txt-clinica').textContent = 'No consultório: ' + c.clinicaEndereco + '.';
+  $('#ok-zap').href = c.whatsapp || WHATS;
+}).catch(() => { $('#ok-zap').href = WHATS; });
+
+/* paciente da casa: dados guardados só no celular dela(e), se pediu */
+const GUARDA = 'mona_paciente';
+const lerGuardado = () => { try { return JSON.parse(localStorage.getItem(GUARDA) || 'null'); } catch (e) { return null; } };
+const P = lerGuardado();
+if (P && P.nome) {
+  $('#volta').hidden = false;
+  $('#volta-nome').textContent = P.nome.split(' ')[0];
+  $('#volta-onde').textContent = P.modo === 'domiciliar' && P.endereco ? 'Da última vez: na sua casa, ' + [P.endereco.rua, P.endereco.bairro].join(', ') + '.' : 'Da última vez: na clínica.';
+  $('#h-tipo').textContent = 'Ou escolha outro lugar';
+  $('#nome').value = P.nome; $('#tel').value = P.tel || ''; $('#lembrar').checked = true;
+  if (P.endereco) { $('#rua').value = P.endereco.rua || ''; $('#bairro').value = P.endereco.bairro || ''; $('#compl').value = P.endereco.complemento || ''; $('#ref').value = P.endereco.referencia || ''; }
+}
+$('#volta-ok').onclick = () => {
+  S.modo = P.modo; S.data = null; S.hora = null;
+  if (P.modo === 'domiciliar' && P.local) { S.endereco = P.endereco; S.local = P.local; } else { S.endereco = null; S.local = null; }
+  if (P.modo === 'domiciliar' && !P.local) ir('p-end'); else abrirDias();
+};
+$('#volta-sair').onclick = () => {
+  try { localStorage.removeItem(GUARDA); } catch (e) {}
+  $('#volta').hidden = true; $('#h-tipo').textContent = 'Onde vai ser o atendimento?';
+  ['nome', 'tel', 'rua', 'bairro', 'compl', 'ref'].forEach(i => { $('#' + i).value = ''; }); $('#lembrar').checked = false;
+};
+
+/* 1. onde: um toque escolhe e avança */
+$$('.opcao').forEach(b => b.onclick = () => {
+  $$('.opcao').forEach(o => o.setAttribute('aria-checked', o === b));
+  S.modo = b.dataset.modo; S.data = null; S.hora = null;
+  setTimeout(() => {
+    if (S.modo === 'domiciliar') ir('p-end');
+    else { S.local = null; S.endereco = null; abrirDias(); }
+  }, 180);
+});
+
+/* 2. endereço */
+$('#rua').onblur = () => { if ($('#rua').value.trim()) dica('rua', ''); };
+$('#p-end').onsubmit = async e => {
+  e.preventDefault();
+  const rua = $('#rua').value.trim(), bairro = $('#bairro').value.trim();
+  let ok = dica('rua', rua ? '' : 'Escreva a rua e o número da casa.', rua ? null : 'erro');
+  ok = dica('bairro', bairro ? '' : 'Escreva o bairro.', bairro ? null : 'erro') && ok;
+  if (!ok) { (rua ? $('#bairro') : $('#rua')).focus(); return; }
+  const b = $('#b-end'); ocupado(b, true, 'Procurando o endereço');
+  $('#c-bairro').classList.remove('certo');
+  S.endereco = { rua, bairro, complemento: $('#compl').value.trim(), referencia: $('#ref').value.trim() };
+  try {
+    S.local = await run('localizar', S.endereco);
+    $('#c-bairro').classList.add('certo'); dica('bairro', 'Atendo no ' + bairro + '.', 'certo');
+    setTimeout(abrirDias, 450);
+  } catch (err) { dica('bairro', String(err), 'erro'); $('#bairro').focus(); }
+  finally { ocupado(b, false, 'Ver horários'); }
+};
+
+/* 3. dia e hora */
+const fmtDia = (iso, hora) => {
+  const d = new Date(iso + 'T12:00');
+  const s = d.toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' }).replace('-feira', '');
+  return s.charAt(0).toUpperCase() + s.slice(1) + (hora ? ', às ' + hora : '');
+};
+const esqueleto = n => `<div class="esqueleto" aria-label="Carregando">${'<i></i>'.repeat(n)}</div>`;
+function atualizaQuando() {
+  $('#quando-txt').textContent = S.hora ? fmtDia(S.data, S.hora) : '';
+  $('#b-hora').disabled = !S.hora;
+}
+async function abrirDias() {
+  ir('p-hora');
+  const dur = S.cfg ? S.cfg.duracao[S.modo] : 60;
+  $('#dur-txt').textContent = (S.modo === 'domiciliar' ? 'Na sua casa' : 'No consultório') + '. A sessão dura cerca de ' + (dur >= 60 && dur % 60 === 0 ? dur / 60 + (dur === 60 ? ' hora.' : ' horas.') : dur + ' minutos.');
+  S.hora = null; atualizaQuando();
+  $('#dias').innerHTML = ''; $('#horas-area').innerHTML = esqueleto(6);
+  try {
+    const dias = await run('diasDisponiveis', S.modo);
+    if (!dias.length) { $('#horas-area').innerHTML = `<div class="vazio"><p>Não há dias livres para esse tipo de atendimento agora.</p><a class="link" href="${esc(S.cfg?.whatsapp || WHATS)}" target="_blank" rel="noopener">Combinar pelo WhatsApp</a></div>`; return; }
+    $('#dias').innerHTML = dias.map(d => `<button type="button" class="dia" aria-pressed="false" data-d="${d.data}" aria-label="${esc(fmtDia(d.data))}"><small>${esc(d.dia)}</small><b>${esc(Number(d.num))}</b></button>`).join('');
+    $$('.dia').forEach(b => b.onclick = () => escolherDia(b));
+    escolherDia($('.dia'));
+  } catch (err) { $('#horas-area').innerHTML = `<p class="alerta" role="alert">${esc(err)}</p>`; }
+}
+function periodo(h) { const n = +h.slice(0, 2); return n < 12 ? 'Manhã' : n < 18 ? 'Tarde' : 'Noite'; }
+async function escolherDia(b) {
+  $$('.dia').forEach(o => o.setAttribute('aria-pressed', o === b));
+  b.scrollIntoView({ inline: 'nearest', block: 'nearest' });
+  S.data = b.dataset.d; S.hora = null; atualizaQuando();
+  const area = $('#horas-area'); area.innerHTML = esqueleto(6);
+  try {
+    const hs = await run('horarios', { modo: S.modo, data: S.data, local: S.local });
+    if (S.data !== b.dataset.d) return;
+    if (!hs.length) {
+      const prox = b.nextElementSibling;
+      area.innerHTML = `<div class="vazio"><p>Esse dia já está cheio.</p>${prox ? `<button type="button" class="link" id="prox">Ver ${esc(fmtDia(prox.dataset.d).toLowerCase())}</button>` : ''}</div>`;
+      if (prox) $('#prox').onclick = () => escolherDia(prox);
+      return;
+    }
+    const grupos = {}; hs.forEach(h => (grupos[periodo(h)] ||= []).push(h));
+    area.innerHTML = Object.entries(grupos).map(([g, l]) => `<div class="grupo"><h3>${g}</h3><div class="horas" role="group" aria-label="${g}">${l.map(h => `<button type="button" class="hora" aria-pressed="false">${h}</button>`).join('')}</div></div>`).join('');
+    $$('.hora').forEach(h => h.onclick = () => {
+      $$('.hora').forEach(o => o.setAttribute('aria-pressed', o === h));
+      S.hora = h.textContent; atualizaQuando();
+    });
+  } catch (err) { area.innerHTML = `<p class="alerta" role="alert">${esc(err)}</p>`; }
+}
+const ondeTxt = () => S.modo === 'domiciliar'
+  ? 'Na sua casa, ' + [S.endereco.rua, S.endereco.complemento, S.endereco.bairro].filter(Boolean).join(', ')
+  : 'Na ' + (S.cfg?.clinica || 'Clínica HIB') + (S.cfg?.clinicaEndereco ? ', ' + S.cfg.clinicaEndereco : '');
+$('#b-hora').onclick = () => {
+  $('#resumo').innerHTML = `<p>${esc(fmtDia(S.data, S.hora))}</p><p>${esc(ondeTxt())}</p>`;
+  ir('p-dados');
+};
+$('#alterar').onclick = () => ir('p-hora');
+
+/* 4. dados */
+$('#tel').oninput = e => {
+  const d = e.target.value.replace(/\D/g, '').slice(0, 11);
+  e.target.value = d.length > 7 ? `(${d.slice(0, 2)}) ${d.slice(2, d.length - 4)}-${d.slice(-4)}` : d.length > 2 ? `(${d.slice(0, 2)}) ${d.slice(2)}` : d;
+  if (e.target.getAttribute('aria-invalid')) validaTel();
+};
+const validaTel = () => {
+  const n = $('#tel').value.replace(/\D/g, '').length;
+  return n >= 10 ? dica('tel', 'Vou confirmar o horário por aqui.')
+    : dica('tel', n ? 'Falta número. Exemplo: (79) 99999-1234' : 'Escreva seu WhatsApp com DDD.', 'erro');
+};
+$('#tel').onblur = () => { if ($('#tel').value) validaTel(); };
+$('#nome').onblur = () => { if ($('#nome').value.trim()) dica('nome', ''); };
+$('#lgpd').onchange = () => { if ($('#lgpd').checked) dica('lgpd', ''); };
+$('#p-dados').onsubmit = async e => {
+  e.preventDefault();
+  $('#dados-msg').innerHTML = '';
+  const nome = $('#nome').value.trim();
+  const v = [
+    dica('nome', nome.length >= 2 ? '' : 'Escreva seu nome.', nome.length >= 2 ? null : 'erro') || $('#nome'),
+    validaTel() || $('#tel'),
+    dica('lgpd', $('#lgpd').checked ? '' : 'Marque para continuar.', $('#lgpd').checked ? null : 'erro') || $('#lgpd'),
+  ].find(x => x !== true);
+  if (v) { v.focus(); return; }
+  const b = $('#b-agendar'); ocupado(b, true, 'Agendando');
+  try {
+    const r = await run('agendar', {
+      modo: S.modo, data: S.data, hora: S.hora, local: S.local, endereco: S.endereco,
+      nome, tel: $('#tel').value, nascimento: $('#nasc').value, queixa: $('#queixa').value,
+      consentimento: true, site: $('#site').value
+    });
+    const onde = S.modo === 'domiciliar' ? [S.endereco.rua, S.endereco.bairro].join(', ') : (S.cfg?.clinica || 'Clínica HIB');
+    $('#ok-resumo').innerHTML = `<p>${esc(fmtDia(S.data, S.hora))}</p><p>${esc(onde)}</p><p>Use roupa confortável.</p>`;
+    $('#ok-agenda').href = linkAgenda(onde);
+    if (r && r.whatsapp) $('#ok-zap').href = r.whatsapp;
+    try {
+      if ($('#lembrar').checked) localStorage.setItem(GUARDA, JSON.stringify({ nome, tel: $('#tel').value, modo: S.modo, endereco: S.endereco, local: S.local }));
+      else localStorage.removeItem(GUARDA);
+    } catch (e) { /* sem armazenamento no navegador: segue sem lembrar */ }
+    S.hist = []; ir('p-ok');
+  } catch (err) {
+    const cheio = /ocupado/i.test(err);
+    $('#dados-msg').innerHTML = `<p class="alerta" role="alert">${esc(cheio ? 'Alguém acabou de marcar esse horário. Escolha outro, seus dados ficam guardados.' : err)}</p>`;
+    if (cheio) setTimeout(abrirDias, 1800);
+  } finally { ocupado(b, false, 'Confirmar agendamento'); }
+};
+function linkAgenda(onde) {
+  const dur = S.cfg ? S.cfg.duracao[S.modo] : 60;
+  const ini = new Date(`${S.data}T${S.hora}:00-03:00`), fim = new Date(ini.getTime() + dur * 60000);
+  const z = d => d.toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
+  return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent('Fisioterapia com Monalisa')
+    + '&dates=' + z(ini) + '/' + z(fim) + '&location=' + encodeURIComponent(onde)
+    + '&details=' + encodeURIComponent('Remarcar: ' + (S.cfg?.whatsapp || WHATS));
+}
+
+/* ---- dados de exemplo para testar fora do Google ---- */
+const MOCK = {
+  configPublica: () => ({ clinica: 'Clínica HIB', clinicaEndereco: '', duracao: { consultorio: 60, domiciliar: 60 }, whatsapp: WHATS }),
+  localizar: e => { if (/longe/i.test(e.bairro)) throw new Error('Esse endereço fica fora da área que eu atendo. Me chame no WhatsApp.'); return { lat: -10.95, lng: -37.06 }; },
+  diasDisponiveis: () => [['2026-12-01','ter','01'],['2026-12-02','qua','02'],['2026-12-03','qui','03'],['2026-12-04','sex','04'],['2026-12-05','sáb','05'],['2026-12-07','seg','07']].map(([data,dia,num]) => ({data,dia,num,mes:'dez'})),
+  horarios: p => p.data === '2026-12-02' ? [] : p.modo === 'domiciliar' ? ['17:30','18:40','19:50'] : ['07:00','08:10','09:20','10:30'],
+  agendar: d => ({ ok: true, whatsapp: WHATS })
+};
+</script>
+</body>
+</html>

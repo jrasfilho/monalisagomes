@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ligar a Agenda da Mona</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#163650">
+<link rel="icon" href="../img/icone.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Instalação da agenda na conta Google da Monalisa, sem código: entra com o Google e o resto é automático. */
+:root{--fundo:#F4F4F2;--branco:#fff;--azul:#163650;--azul2:#3A566C;--claro:#DCE7F0;--linha:#D3DAE0;--vermelho:#D31D28;--vermelho2:#A9161F;--ok:#2E7D4F;--erro:#B3261E}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fundo);color:var(--azul);font:17px/1.55 "Nunito",system-ui,sans-serif}
+main{max-width:520px;margin:0 auto;padding:calc(20px + env(safe-area-inset-top)) 20px calc(40px + env(safe-area-inset-bottom))}
+.topo{display:flex;align-items:center;gap:12px}.topo img{height:42px}.topo b{font-size:20px;font-weight:800}
+h1{font-size:30px;line-height:1.15;font-weight:800;margin:26px 0 8px;letter-spacing:-.01em}
+.sub{color:var(--azul2);margin:0 0 22px}
+.passos{list-style:none;margin:0 0 22px;padding:0;display:flex;flex-direction:column;gap:10px}
+.passos li{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:16px;background:var(--branco);border:1px solid var(--linha)}
+.passos .n{flex:0 0 30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:var(--claro)}
+.passos li.feito .n{background:var(--ok);color:#fff}
+.passos li.agora{border:2px solid var(--azul);padding:13px 15px}
+.passos li.agora .n{background:var(--azul);color:#fff}
+.passos b{display:block;font-weight:700}.passos span{font-size:15px;color:var(--azul2)}
+.caixa{background:var(--branco);border-radius:22px;padding:20px;border:1px solid var(--linha);display:flex;flex-direction:column;gap:14px}
+.caixa h2{font-size:21px;font-weight:800;margin:0}
+.caixa p{margin:0}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:54px;padding:0 22px;border-radius:999px;border:1.5px solid var(--vermelho);background:var(--vermelho);color:#fff;font:700 17px/1 "Nunito",sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--vermelho2);border-color:var(--vermelho2)}
+.btn.sec{background:var(--branco);color:var(--azul);border-color:var(--azul)}
+.btn:disabled{opacity:.6;cursor:wait}
+.btn:focus-visible{outline:3px solid #1F63A0;outline-offset:3px}
+.btn svg{width:20px;height:20px}
+.dica{font-size:14px;color:var(--azul2);background:var(--fundo);border-radius:14px;padding:12px 14px}
+.dica b{color:var(--azul)}
+.lista{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.lista li{display:flex;gap:10px;align-items:center;font-size:16px}
+.lista li i{flex:0 0 22px;height:22px;border-radius:50%;border:2px solid var(--linha)}
+.lista li.vai i{border-color:var(--azul);border-right-color:transparent;animation:gira .8s linear infinite}
+.lista li.ok i{border:0;background:var(--ok) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
+@keyframes gira{to{transform:rotate(1turn)}}
+.url{word-break:break-all;font-size:14px;color:var(--azul2);background:var(--fundo);border-radius:12px;padding:10px 12px;margin:0}
+.erro{color:var(--erro);font-weight:600;font-size:15px}
+.oculto{display:none!important}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <div class="topo"><img src="../img/marca.png" alt=""><b>Agenda da Mona</b></div>
+  <h1>Vamos ligar a sua agenda</h1>
+  <p class="sub">Tudo fica na sua conta Google: os horários vão para o seu Google Agenda. Leva uns 3 minutos e você não precisa mexer em nada técnico.</p>
+
+  <ol class="passos" id="passos">
+    <li data-p="1"><span class="n">1</span><div><b>Entrar com o Google</b><span>Com o Gmail que você usa no Google Agenda.</span></div></li>
+    <li data-p="2"><span class="n">2</span><div><b>Instalar a agenda</b><span>Automático: eu crio e publico tudo para você.</span></div></li>
+    <li data-p="3"><span class="n">3</span><div><b>Abrir o seu painel</b><span>Na primeira vez, o Google pede sua permissão.</span></div></li>
+  </ol>
+
+  <!-- 1. entrar -->
+  <section class="caixa" id="c-entrar">
+    <h2>Entre com o seu Google</h2>
+    <p class="dica">Se aparecer <b>"O Google não verificou este app"</b>, toque em <b>Avançado</b> e depois em <b>Acessar</b>. Aparece porque este instalador é feito só para você.</p>
+    <button class="btn" id="b-entrar" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.3zM12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6A10 10 0 0 0 12 22zM6.4 14c-.2-.6-.3-1.3-.3-2s.1-1.4.3-2V7.4H3.1a10 10 0 0 0 0 9.2zM12 5.9c1.5 0 2.8.5 3.8 1.5l2.9-2.9A10 10 0 0 0 3.1 7.4L6.4 10c.8-2.3 3-4.1 5.6-4.1z"/></svg>Entrar com o Google</button>
+    <p class="erro" id="e-entrar" role="alert"></p>
+  </section>
+
+  <!-- 1b. ligar a API (só se o Google pedir) -->
+  <section class="caixa oculto" id="c-api">
+    <h2>Falta só uma chave do Google</h2>
+    <p>O Google pede que você ligue uma opção uma vez:</p>
+    <ol style="margin:0;padding-left:20px">
+      <li>Toque no botão abaixo.</li>
+      <li>Na página que abrir, ligue <b>"API do Google Apps Script"</b>.</li>
+      <li>Volte aqui e toque em <b>Continuar</b>.</li>
+    </ol>
+    <a class="btn sec" href="https://script.google.com/home/usersettings" target="_blank" rel="noopener">Abrir a opção do Google</a>
+    <button class="btn" id="b-continuar" type="button">Já liguei, continuar</button>
+    <p class="dica">Depois de ligar, às vezes o Google leva 1 ou 2 minutos para valer. Se der erro, espere um pouco e toque de novo.</p>
+  </section>
+
+  <!-- 2. instalando -->
+  <section class="caixa oculto" id="c-instalando" aria-live="polite">
+    <h2>Instalando a sua agenda</h2>
+    <ul class="lista" id="lista">
+      <li data-t="arquivos"><i></i>Preparando a agenda</li>
+      <li data-t="projeto"><i></i>Criando na sua conta Google</li>
+      <li data-t="envio"><i></i>Colocando os arquivos</li>
+      <li data-t="publicar"><i></i>Publicando o link</li>
+    </ul>
+    <p class="erro" id="e-instalar" role="alert"></p>
+    <button class="btn oculto" id="b-tentar" type="button">Tentar de novo</button>
+  </section>
+
+  <!-- 3. pronto -->
+  <section class="caixa oculto" id="c-pronto">
+    <h2>Pronto! Agora abra o seu painel</h2>
+    <p>Na primeira vez o Google vai pedir permissão para a agenda usar o seu Google Agenda e o Maps. Escolha sua conta, toque em <b>Avançado</b>, depois em <b>Acessar Agenda da Mona</b> e em <b>Permitir</b>.</p>
+    <a class="btn" id="a-painel" href="#" target="_blank" rel="noopener">Abrir o meu painel</a>
+    <p class="dica">No painel, um passo a passo pede o endereço da clínica e os seus horários. <b>Salve o link do painel</b> (na tela inicial do celular ou nos favoritos) e não mande para ninguém.</p>
+    <div>
+      <p style="font-weight:700;margin-bottom:6px">Link para os pacientes</p>
+      <p class="url" id="t-paciente"></p>
+    </div>
+    <a class="btn sec" id="a-jose" href="#" target="_blank" rel="noopener">Mandar o link para o José</a>
+    <p class="dica oculto" id="p-atualizar" style="margin-top:4px">Saiu uma versão nova da agenda? <button type="button" id="b-atualizar" style="all:unset;color:var(--vermelho);font-weight:700;cursor:pointer;text-decoration:underline">Atualizar para a versão nova</button></p>
+  </section>
+</main>
+
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<script>
+{
+/* ID do cliente OAuth (Google Cloud, tipo "Aplicativo da Web", origem https://jrasfilho.github.io). */
+const CLIENT_ID = '';
+const WHATS_JOSE = ''; // número do José com DDI, só dígitos (ex.: 5579999999999); vazio abre o WhatsApp para escolher
+const ESCOPOS = 'https://www.googleapis.com/auth/script.projects https://www.googleapis.com/auth/script.deployments';
+const API = 'https://script.googleapis.com/v1/';
+const GUARDA = 'mona_instalacao';
+const $ = s => document.querySelector(s);
+let token = null;
+
+const ler = () => { try { return JSON.parse(localStorage.getItem(GUARDA) || 'null'); } catch (e) { return null; } };
+const gravar = v => { try { localStorage.setItem(GUARDA, JSON.stringify(v)); } catch (e) {} };
+
+function passo(n) {
+  document.querySelectorAll('#passos li').forEach(li => {
+    const p = +li.dataset.p; li.classList.toggle('feito', p < n); li.classList.toggle('agora', p === n);
+  });
+}
+function mostra(id) { ['c-entrar', 'c-api', 'c-instalando', 'c-pronto'].forEach(c => $('#' + c).classList.toggle('oculto', c !== id)); }
+function marca(t, estado) { const li = $('#lista [data-t="' + t + '"]'); li.classList.remove('vai', 'ok'); if (estado) li.classList.add(estado); }
+
+async function chama(metodo, caminho, corpo) {
+  const r = await fetch(API + caminho, { method: metodo, headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' }, body: corpo ? JSON.stringify(corpo) : undefined });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) { const e = new Error((j.error && j.error.message) || ('Erro ' + r.status)); e.status = r.status; throw e; }
+  return j;
+}
+const apiDesligada = e => /has not enabled the Apps Script API|not been used in project|Apps Script API/i.test(e.message);
+
+async function arquivos(chave) {
+  const nomes = [['Code', 'SERVER_JS', 'Code.gs'], ['Agendar', 'HTML', 'Agendar.html'], ['Admin', 'HTML', 'Admin.html'], ['appsscript', 'JSON', 'appsscript.json']];
+  const files = await Promise.all(nomes.map(async ([name, type, f]) => {
+    const r = await fetch('arquivos/' + f, { cache: 'no-store' }); if (!r.ok) throw new Error('Não consegui baixar ' + f + '.');
+    return { name, type, source: await r.text() };
+  }));
+  files.push({ name: 'Chave', type: 'SERVER_JS', source: "/** Chave do painel, criada na instalação. Não mande para ninguém. */\nconst CHAVE_INICIAL = '" + chave + "';\n" });
+  return files;
+}
+
+async function instalar(atualizar) {
+  mostra('c-instalando'); passo(2); $('#e-instalar').textContent = ''; $('#b-tentar').classList.add('oculto');
+  ['arquivos', 'projeto', 'envio', 'publicar'].forEach(t => marca(t));
+  const antes = ler();
+  let etapa = 'arquivos';
+  try {
+    marca('arquivos', 'vai');
+    const chave = (antes && antes.chave && (atualizar || !antes.url)) ? antes.chave : Array.from(crypto.getRandomValues(new Uint8Array(12)), b => b.toString(16).padStart(2, '0')).join('');
+    const files = await arquivos(chave); marca('arquivos', 'ok');
+    etapa = 'projeto'; marca('projeto', 'vai');
+    // reaproveita o projeto de uma tentativa que parou no meio (ou o já instalado, ao atualizar)
+    let scriptId = antes && antes.scriptId && (atualizar || !antes.url) ? antes.scriptId : null;
+    if (!scriptId) { scriptId = (await chama('POST', 'projects', { title: 'Agenda da Mona' })).scriptId; gravar({ scriptId, chave }); }
+    marca('projeto', 'ok');
+    etapa = 'envio'; marca('envio', 'vai');
+    await chama('PUT', 'projects/' + scriptId + '/content', { files });
+    const v = await chama('POST', 'projects/' + scriptId + '/versions', { description: 'Instalação pelo site' });
+    marca('envio', 'ok');
+    etapa = 'publicar'; marca('publicar', 'vai');
+    const cfg = { scriptId, versionNumber: v.versionNumber, manifestFileName: 'appsscript', description: 'Agenda da Mona' };
+    const d = atualizar && antes && antes.deploymentId
+      ? await chama('PUT', 'projects/' + scriptId + '/deployments/' + antes.deploymentId, { deploymentConfig: cfg })
+      : await chama('POST', 'projects/' + scriptId + '/deployments', cfg);
+    const web = (d.entryPoints || []).find(p => p.entryPointType === 'WEB_APP');
+    if (!web || !web.webApp || !web.webApp.url) throw new Error('O Google não devolveu o link da agenda.');
+    marca('publicar', 'ok');
+    gravar({ scriptId, deploymentId: d.deploymentId, url: web.webApp.url, chave });
+    pronto();
+  } catch (e) {
+    if (apiDesligada(e)) { mostra('c-api'); passo(2); return; }
+    marca(etapa);
+    $('#e-instalar').textContent = e.status === 401 ? 'Sua entrada no Google expirou. Toque em Tentar de novo.' : 'Não deu certo: ' + e.message;
+    $('#b-tentar').classList.remove('oculto');
+  }
+}
+
+function pronto() {
+  const s = ler(); if (!s || !s.url) return;
+  mostra('c-pronto'); passo(3);
+  $('#a-painel').href = s.url + '?admin=' + s.chave;
+  $('#t-paciente').textContent = s.url;
+  const msg = 'José, a agenda está instalada! Link para os pacientes: ' + s.url;
+  $('#a-jose').href = 'https://wa.me/' + WHATS_JOSE + '?text=' + encodeURIComponent(msg);
+  $('#p-atualizar').classList.toggle('oculto', !s.deploymentId);
+}
+
+function entrar(depois) {
+  $('#e-entrar').textContent = '';
+  if (!CLIENT_ID) { $('#e-entrar').textContent = 'O instalador ainda não foi ligado ao Google. Fale com o José.'; return; }
+  if (!window.google || !google.accounts || !google.accounts.oauth2) { $('#e-entrar').textContent = 'O Google ainda está carregando. Tente de novo em alguns segundos.'; return; }
+  google.accounts.oauth2.initTokenClient({
+    client_id: CLIENT_ID, scope: ESCOPOS, prompt: '',
+    callback: r => {
+      if (r.error || !r.access_token) { $('#e-entrar').textContent = 'O Google não deu a permissão. Tente de novo e toque em Permitir.'; return; }
+      if (!google.accounts.oauth2.hasGrantedAllScopes(r, ...ESCOPOS.split(' '))) { $('#e-entrar').textContent = 'Marque todas as permissões que o Google mostrar e tente de novo.'; return; }
+      token = r.access_token; depois();
+    },
+    error_callback: () => { $('#e-entrar').textContent = 'A janela do Google foi fechada. Toque de novo em Entrar com o Google.'; }
+  }).requestAccessToken();
+}
+
+$('#b-entrar').onclick = () => entrar(() => instalar(false));
+$('#b-continuar').onclick = () => (token ? instalar(false) : entrar(() => instalar(false)));
+$('#b-tentar').onclick = () => entrar(() => instalar(false));
+$('#b-atualizar').onclick = () => { mostra('c-entrar'); passo(1); entrar(() => instalar(true)); };
+
+passo(1);
+if (ler()) pronto();
+}
+</script>
+</body>
+</html>
